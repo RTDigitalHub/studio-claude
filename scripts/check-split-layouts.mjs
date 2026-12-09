@@ -65,6 +65,23 @@ if (enq) {
     console.error('enquadrarRosto aceitou um card estreito demais para o rosto.');
     process.exit(1);
   }
+  // Vertical: ampliar um plano aberto respeitando cabeça ≤ 1074 e topo ≥ 200; recusar o que passa.
+  const aberto = {x0: 830, y0: 230, x1: 1130, y1: 520};
+  const v = enq.enquadrarRostoVertical(aberto, {escala: 2, rostoBase: 900});
+  if (v.y + aberto.y1 * 2 > 1074 || v.y + aberto.y0 * 2 < 200) {
+    console.error('enquadrarRostoVertical deixou o rosto fora da margem segura.');
+    process.exit(1);
+  }
+  let recusouVertical = false;
+  try {
+    enq.enquadrarRostoVertical(aberto, {escala: 4});
+  } catch {
+    recusouVertical = true;
+  }
+  if (!recusouVertical) {
+    console.error('enquadrarRostoVertical aceitou uma escala que joga a cabeça acima do topo seguro.');
+    process.exit(1);
+  }
   console.log('Verificação de enquadramento: ok.');
 }
 

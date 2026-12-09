@@ -23,6 +23,8 @@ Na primeira resposta da sessão, antes de qualquer outra coisa (a menos que a pe
    - Nível 2: as ferramentas da Higgsfield respondem (chame `balance`). Se não houver conector, explique os dois caminhos de conexão do guia (A: entrar com a conta, recomendado; B: API key da Higgsfield Cloud via `tools/hf_api.py`, sem Higgsedit). No caminho B, confirme que a variável `HF_KEY` (ou `HF_API_KEY` + `HF_API_SECRET`) existe, **sem imprimir o valor**.
 
 4. Liste os projetos em `projetos/` e pergunte qual editar. Se não houver nenhum, ensine a criar: `projetos/001. nome/video/` com o vídeo e `prints/` com as imagens.
+   - Pergunte também **de qual marca** é o vídeo. Ofereça as pastas de `marcas/` e a opção "outro cliente / sem marca". Não pergunte se a pessoa já disse, ou se o `orientacoes.md` do projeto já diz.
+   - Com a marca escolhida, leia `marcas/<Marca>/identidade.md` e siga o que ele manda para começar o projeto.
 
 5. Apresente o **cardápio** abaixo de forma curta e pergunte as orientações da pessoa para aquele vídeo.
 
@@ -32,7 +34,7 @@ Quando a pessoa não souber o que pedir, ofereça opções concretas, poucas por
 
 - **Entregável:** vídeo completo em MP4 (padrão) ou inserções separadas (overlays transparentes em MOV + telas cheias em MP4).
 - **Formato:** horizontal 16:9 (YouTube), vertical 9:16 (Reels, TikTok, Shorts), quadrado.
-- **Estilo:** mostre a [galeria](estilos/README.md) e cite 2–3 estilos que combinam com o assunto do vídeo. Lembre que ela pode trazer referências próprias em `prints/`.
+- **Estilo:** se o vídeo é de uma marca de `marcas/`, a identidade dela manda. Senão, mostre a [galeria](estilos/README.md) e cite 2–3 estilos que combinam com o assunto do vídeo. Lembre que ela pode trazer referências próprias em `prints/`.
 - **Intensidade:** sutil (quase só câmera), equilibrada, dominante (muita coisa na tela).
 - **Recursos:** prints com zoom e marca-texto, tela dividida, câmera em card (vertical, 16:9, quadrado, mini ou meia tela, bordas arredondadas ou "colada" com borda branca e fita, variando ao longo do vídeo), legendas dinâmicas, contadores e gráficos, fluxos que se montam, tipografia grande, B-roll gerado (Nível 2).
 - **Trecho:** o vídeo inteiro, só a abertura, só um trecho.
@@ -61,6 +63,11 @@ Depois de assistir o vídeo, **proponha você mesmo** duas ou três direções (
 8. **Nível 2:** nenhum crédito sem plano aprovado; se o gasto passar ~20% do estimado, pare e avise.
 9. **Segredos:** nunca grave chaves ou tokens em arquivos do repositório nem os mostre na conversa. Use variáveis de ambiente.
 10. **Caminhos têm espaço e acento** (`projetos/001. nome/`): use sempre aspas. No Windows, `python`, não `python3`.
+11. **Marcas são exclusivas de cada cliente.**
+    - Use `marcas/<Marca>/` (identidade, fonte, logo, referências, depoimentos) só em vídeo daquele cliente: quando a pessoa disser que o vídeo é da marca ou quando o `orientacoes.md` do projeto indicar.
+    - Não procure em `marcas/` por conta própria para outros vídeos.
+    - Nunca leve fonte, logo, cores, ícones ou referências de uma marca para o vídeo de outro cliente, nem como "inspiração".
+    - Cliente sem pasta em `marcas/`: pergunte a identidade, ou siga os `prints/` do projeto.
 
 ## Mapa do repositório
 
@@ -68,13 +75,15 @@ Depois de assistir o vídeo, **proponha você mesmo** duas ou três direções (
 CLAUDE.md                 este arquivo
 guias/                    1 primeiros passos · 2 nível 1 · 3 manual do Remotion · 4 nível 2 · 5 direção editorial
 estilos/                  galeria de estilos (README.md + imagens/)
+marcas/<Marca>/           identidade visual de cada cliente: identidade.md · fonte/ · logo/ · referencias/ (exclusiva, ver regra 11)
 projetos/<NNN. slug>/     video/ · prints/ · frames/ · transcricao/ · hf/ · plano.md · edit.jsx
 edicoes/<NNN. slug>/      somente entregáveis finais
 src/Root.tsx              registro das composições do Remotion
 src/videos/<slug>/        código de cada vídeo (Nível 1 e Nível 2 caminho B)
 src/estilos/              exemplos da galeria, rodam sem vídeo; papel-recortado.tsx e claude-code.tsx são peças reutilizáveis
-src/_shared/              primitivas: synchronized-split.tsx (obrigatória em telas divididas), enquadramento.ts (cards de câmera a partir da zona do rosto), metadata.ts
+src/_shared/              primitivas: synchronized-split.tsx (obrigatória em telas divididas), enquadramento.ts (cards de câmera a partir da zona do rosto), mapa-painel.tsx (mapa com pino dos reels do Alberto), metadata.ts
 tools/transcrever.py      transcrição local com tempo por palavra (faster-whisper, gratuito)
+tools/decupagem/          decupagem da gravação bruta sem cortar palavra (LEIA-ME.md: envelope, cortar, respiros, bordas, montar, conferir_fala); só com pedido da pessoa ou da marca
 tools/hf_api.py           geração pela Higgsfield Cloud API (Nível 2, caminho B)
 ```
 

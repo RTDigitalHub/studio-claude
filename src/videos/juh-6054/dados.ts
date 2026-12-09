@@ -1,0 +1,3 @@
+// Gerado de projetos/010. Juh 6054/transcricao/palavras.json (master, 6,30 s). Minúsculas, sem pontuação (identidade 5).
+// Só as 14 palavras faladas: o Whisper do master transcreveu o "hum" de boca fechada do fim (5,57–6,30) como "e sem a minha presença"; ele não entra na legenda.
+export const PALAVRAS: [string, number, number][] = [["coisas", 0.0, 0.38], ["que", 0.38, 0.52], ["fazem", 0.52, 0.86], ["o", 0.86, 1.06], ["meu", 1.06, 1.24], ["salão", 1.24, 1.5], ["de", 1.5, 1.62], ["beleza", 1.62, 2.08], ["lucrar", 2.08, 2.92], ["funcionar", 3.1, 4.0], ["sem", 4.0, 4.34], ["a", 4.34, 4.5], ["minha", 4.5, 4.62], ["presença", 4.62, 5.22]];

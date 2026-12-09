@@ -66,6 +66,18 @@ Depois de instalar:
 
 > **Dica que mais faz diferença:** tire print de tudo o que você cita no vídeo (sites, notícias, telas, gráficos) e salve em `prints/`. Animação feita sobre print real fica muito melhor que recriação.
 
+## Cortes no vídeo bruto (decupagem)
+
+O normal é você trazer o vídeo já cortado. Se pedir (ou se a marca mandar), o Claude decupa a gravação bruta com `tools/decupagem/`, sem cortar nenhuma palavra:
+
+- **Retakes:** fica sempre a última versão correta da frase.
+- **Pausas:** ~0,05–0,15 s entre frases. Pausas maiores só se forem silêncio limpo e criarem suspense.
+- **Respirações, suspiros e ruído do microfone:** saem sempre. O corte procura a voz de verdade, não só o volume, porque a respiração é mais alta que o silêncio da sala e passaria.
+- **O "s" no fim das palavras** (e "f", "x", "ch") é preservado: ele não tem voz e seria cortado junto com a respiração se o corte não cuidasse dele.
+- No fim, o vídeo cortado é transcrito de novo e comparado palavra por palavra com o bruto.
+
+Detalhes e valores em [tools/decupagem/LEIA-ME.md](tools/decupagem/LEIA-ME.md).
+
 ## Estrutura
 
 ```text
@@ -76,7 +88,7 @@ studio/
 ├─ projetos/      ← você coloca o vídeo e os prints aqui
 ├─ edicoes/       ← o vídeo pronto sai aqui
 ├─ src/           código do Remotion (exemplos de estilo + seus vídeos)
-└─ tools/         transcrição local e gerador da Higgsfield Cloud API
+└─ tools/         transcrição local, decupagem do bruto e gerador da Higgsfield Cloud API
 ```
 
 A explicação pasta por pasta está nos [primeiros passos](guias/1-primeiros-passos.md#7-entendendo-as-pastas).

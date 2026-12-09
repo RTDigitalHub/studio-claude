@@ -33,3 +33,51 @@ export const enquadrarRosto = (
   }
   return {scale, x, y};
 };
+
+// Vertical a partir de um master horizontal em plano aberto: aqui o vídeo é AMPLIADO (escala > 1).
+// O rosto fica centrado na horizontal e a base da zona do rosto assenta em `rostoBase`.
+// Erro cedo se a zona do rosto passar de `cabecaMaxY` (margem segura inferior da cabeça),
+// subir acima de `topoMin` (interface do app) ou sair pelos lados.
+// `cobrir`: o vídeo preenche o quadro inteiro, sem borda (câmera cheia); sem ele, o vídeo pode
+// terminar antes da base do quadro (tela dividida, com o painel por cima).
+export const enquadrarRostoVertical = (
+  rosto: ZonaRosto,
+  {
+    escala,
+    rostoBase,
+    cabecaMaxY = 1074,
+    topoMin = 200,
+    cobrir = true,
+    canvasWidth = 1080,
+    canvasHeight = 1920,
+    videoWidth = 1920,
+    videoHeight = 1080,
+  }: {
+    escala: number;
+    rostoBase?: number;
+    cabecaMaxY?: number;
+    topoMin?: number;
+    cobrir?: boolean;
+    canvasWidth?: number;
+    canvasHeight?: number;
+    videoWidth?: number;
+    videoHeight?: number;
+  },
+) => {
+  if (cobrir && (videoWidth * escala < canvasWidth || videoHeight * escala < canvasHeight)) {
+    throw new Error(`Escala ${escala} não cobre o quadro ${canvasWidth}×${canvasHeight}.`);
+  }
+  const cx = (rosto.x0 + rosto.x1) / 2;
+  const x = Math.min(0, Math.max(canvasWidth - videoWidth * escala, canvasWidth / 2 - cx * escala));
+  let y = (rostoBase ?? cabecaMaxY) - rosto.y1 * escala;
+  if (cobrir) y = Math.min(0, Math.max(canvasHeight - videoHeight * escala, y));
+  const topo = y + rosto.y0 * escala;
+  const base = y + rosto.y1 * escala;
+  const dentro = x + rosto.x0 * escala >= 0 && x + rosto.x1 * escala <= canvasWidth && topo >= topoMin && base <= cabecaMaxY + 0.5;
+  if (!dentro) {
+    throw new Error(
+      `Rosto fora da margem segura na escala ${escala}: y ${Math.round(topo)}–${Math.round(base)} (permitido ${topoMin}–${cabecaMaxY}).`,
+    );
+  }
+  return {scale: escala, x, y};
+};

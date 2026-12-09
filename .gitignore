@@ -3,13 +3,23 @@ node_modules/
 *.log
 tmp/
 .env
+studio.local.json
 edicoes/*
 !edicoes/.gitkeep
 projetos/*
 !projetos/LEIA-ME.md
+
+
 !projetos/000. exemplo/
 projetos/000. exemplo/**/*.mp4
 projetos/000. exemplo/**/*.mov
 .claude/skills/
 .claude/settings.local.json
 skills-lock.json
+
+# fora do GitHub: intermediários e soltos
+build/
+_teste-decupagem-multi/
+*.lnk
+CONTINUAR-*.md
+skills-entrega/*.zip

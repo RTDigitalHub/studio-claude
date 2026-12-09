@@ -6,7 +6,7 @@ const clamp = {
   extrapolateRight: 'clamp',
 } as const;
 
-export {FORMATOS_CARD, enquadrarRosto, type ZonaRosto} from './enquadramento';
+export {FORMATOS_CARD, enquadrarRosto, enquadrarRostoVertical, type ZonaRosto} from './enquadramento';
 
 export type SynchronizedSplitConfig = {
   canvasWidth?: number;

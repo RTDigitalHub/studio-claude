@@ -1,0 +1,28 @@
+{
+  "name": "reel-alberto-limpo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reel do Alberto Rocha montado pela skill reels-alberto-limpo.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "previa": "remotion render src/index.ts Reel trabalho/previa.mp4 --scale=0.5 --codec=h264 --crf=23",
+    "final": "remotion render src/index.ts Reel entrega/reel_editado.mp4 --codec=h264 --crf=20 --audio-codec=aac --audio-bitrate=192k"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.451",
+    "d3-geo": "3.1.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "remotion": "4.0.451",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "3.1.0",
+    "@types/topojson-client": "3.1.5",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  }
+}
